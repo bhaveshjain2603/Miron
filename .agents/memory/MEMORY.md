@@ -1,0 +1,1 @@
+- [API codegen and Zod compatibility](api-codegen-zod.md) — integer schemas may emit helpers unsupported by the workspace's current Zod runtime.

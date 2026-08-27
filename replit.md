@@ -1,6 +1,6 @@
-# [Project name]
+# MORVO ERP
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing company, covering plant overview, orders, customers, materials, production, dispatch, invoices, reports, and business settings.
 
 ## Run & Operate
 
@@ -8,37 +8,49 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run typecheck` — check the Express/Mongoose API
+- Required env for persistence: `MONGODB_URI`
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
+- DB: MongoDB + Mongoose
+- Validation: Zod schemas generated from the OpenAPI contract
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/morvo-erp/src/pages/morvo-pages.tsx` — dashboard and module screens
+- `artifacts/morvo-erp/src/components/morvo-ui.tsx` — MORVO shell and reusable UI primitives
+- `artifacts/morvo-erp/src/index.css` — light/dark theme tokens, typography, motion, and print rules
+- `artifacts/api-server/src/routes/morvo.ts` — validated MORVO API routes with seeded demo-mode data
+- `lib/api-spec/openapi.yaml` — source-of-truth API contract
+- `lib/api-client-react` and `lib/api-zod` — generated client hooks and validation schemas
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The API contract is OpenAPI-first; generated React Query hooks and Zod schemas are the only shared API surface.
+- The first build uses explicit seeded demo-mode API data because MongoDB, JWT, and SMTP credentials were not provided; it does not pretend that persistence is enabled.
+- Product visibility is demand-derived from live orders until product CRUD endpoints are added; no image or STL workflows are included.
+- The UI uses an operations-focused custom theme with a warm light mode, graphite dark mode, responsive navigation, and print-friendly reports.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+MORVO ERP gives an operations lead a fast read on orders, cash, material pressure, print queue health, dispatch handoffs, invoice status, and business performance. Core order, customer, material, production, and settings flows are interactive against the API.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Keep the product admin-only; do not add customer login or customer-facing screens.
+- Do not add image uploads, STL libraries, printer cameras, slicers, G-code viewers, or design management.
+- Prefer modern, clean, minimal, responsive layouts with whitespace, rounded cards, restrained shadows, smooth motion, and light/dark themes.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run `pnpm --filter @workspace/api-spec run codegen` after every OpenAPI change.
+- The current workspace Zod runtime is v3; OpenAPI `integer` fields generate incompatible `zod.int()` calls, so count fields in the contract use numeric validation until the runtime is upgraded.
+- The demo API state is process-local and resets when the API workflow restarts. Add MongoDB persistence and admin JWT/refresh-token/OTP flows only after secure configuration is available.
 
 ## Pointers
 
