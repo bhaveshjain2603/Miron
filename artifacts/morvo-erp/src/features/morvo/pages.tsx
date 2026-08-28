@@ -2,7 +2,7 @@ import { type FormEvent, useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Download, Factory, FileDown, Filter, Package, Plus, Printer, RefreshCw, Save, TriangleAlert, TrendingUp, Truck, Wallet, type LucideIcon } from 'lucide-react';
 import { useGetDashboardSummary, useGetOrdersTrend, useGetRevenueTrend, useListOrders, useCreateOrder, useUpdateOrderStatus, useListCustomers, useCreateCustomer, useListMaterials, useCreateMaterial, useUpdateMaterial, useListProductionJobs, useUpdateProductionJobStatus, useListDispatches, useListInvoices, useGetReportsSummary, useGetSettings, useUpdateSettings, getGetDashboardSummaryQueryKey, getGetOrdersTrendQueryKey, getGetRevenueTrendQueryKey, getListOrdersQueryKey, getListCustomersQueryKey, getListMaterialsQueryKey, getListProductionJobsQueryKey, getListDispatchesQueryKey, getListInvoicesQueryKey, getGetReportsSummaryQueryKey, getGetSettingsQueryKey } from '@workspace/api-client-react';
 import type { BusinessSettingsUpdate } from '@workspace/api-client-react';
-import { AppShell, Badge, Button, Card, EmptyState, ErrorState, FormField, Input, Modal, PageIntro, SearchBox, Select, Skeleton } from '@/components/morvo-ui';
+import { AppShell, Badge, Button, Card, EmptyState, ErrorState, FormField, Input, Modal, PageIntro, SearchBox, Select, Skeleton } from '@/shared/ui/morvo-ui';
 
 const money = (value: number | string | undefined) => `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 const date = (value?: string) => value ? new Date(value).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : '—';

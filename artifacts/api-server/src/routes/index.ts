@@ -1,6 +1,6 @@
 import { Router, type IRouter } from "express";
-import healthRouter from "./health";
-import morvoRouter from "./morvo";
+import healthRouter from "./health.routes";
+import morvoRouter from "./morvo.routes";
 
 const router: IRouter = Router();
 

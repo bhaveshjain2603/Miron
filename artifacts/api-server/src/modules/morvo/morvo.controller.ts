@@ -24,7 +24,7 @@ import {
   UpdateProductionJobStatusParams,
   UpdateSettingsBody,
 } from "@workspace/api-zod";
-import { isMongoReady } from "../config/database";
+import { isMongoReady } from "../../config/database";
 import {
   CustomerModel,
   DispatchModel,
@@ -33,7 +33,7 @@ import {
   OrderModel,
   ProductionJobModel,
   SettingsModel,
-} from "../models/morvo";
+} from "../../models";
 
 type Order = {
   id: string;

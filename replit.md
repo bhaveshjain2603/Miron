@@ -22,10 +22,16 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 
 ## Where things live
 
-- `artifacts/morvo-erp/src/pages/morvo-pages.tsx` — dashboard and module screens
-- `artifacts/morvo-erp/src/components/morvo-ui.tsx` — MORVO shell and reusable UI primitives
+- `artifacts/morvo-erp/src/app/` — application bootstrap and routing
+- `artifacts/morvo-erp/src/features/morvo/` — MORVO dashboard and module screens
+- `artifacts/morvo-erp/src/shared/ui/` — MORVO shell and reusable UI primitives
+- `artifacts/morvo-erp/src/components/ui/` — shared generated UI primitives
 - `artifacts/morvo-erp/src/index.css` — light/dark theme tokens, typography, motion, and print rules
-- `artifacts/api-server/src/routes/morvo.ts` — validated MORVO API routes with seeded demo-mode data
+- `artifacts/api-server/src/config/` — runtime configuration and MongoDB connection
+- `artifacts/api-server/src/models/` — Mongoose model registry
+- `artifacts/api-server/src/modules/morvo/` — MORVO domain controller and domain exports
+- `artifacts/api-server/src/routes/` — thin HTTP route registration
+- `artifacts/api-server/src/middleware/` — API error and not-found handlers
 - `lib/api-spec/openapi.yaml` — source-of-truth API contract
 - `lib/api-client-react` and `lib/api-zod` — generated client hooks and validation schemas
 

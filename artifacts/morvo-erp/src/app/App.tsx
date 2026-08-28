@@ -4,7 +4,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { Customers, Dashboard, Dispatch, Invoices, Materials, Orders, Production, Products, Reports, SettingsPage } from '@/pages/morvo-pages';
+import { Customers, Dashboard, Dispatch, Invoices, Materials, Orders, Production, Products, Reports, SettingsPage } from '@/features/morvo/pages';
 import {
   Route,
   Switch,
