@@ -4,7 +4,8 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/backend run dev` — run the API server
+- `pnpm --filter @workspace/frontend run dev` — run the React/Vite frontend
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -22,16 +23,18 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 
 ## Where things live
 
-- `artifacts/morvo-erp/src/app/` — application bootstrap and routing
-- `artifacts/morvo-erp/src/features/morvo/` — MORVO dashboard and module screens
-- `artifacts/morvo-erp/src/shared/ui/` — MORVO shell and reusable UI primitives
-- `artifacts/morvo-erp/src/components/ui/` — shared generated UI primitives
-- `artifacts/morvo-erp/src/index.css` — light/dark theme tokens, typography, motion, and print rules
-- `artifacts/api-server/src/config/` — runtime configuration and MongoDB connection
-- `artifacts/api-server/src/models/` — Mongoose model registry
-- `artifacts/api-server/src/modules/morvo/` — MORVO domain controller and domain exports
-- `artifacts/api-server/src/routes/` — thin HTTP route registration
-- `artifacts/api-server/src/middleware/` — API error and not-found handlers
+- `frontend/src/app/` — application bootstrap and routing
+- `frontend/src/features/morvo/` — MORVO dashboard and module screens
+- `frontend/src/shared/ui/` — MORVO shell and reusable UI primitives
+- `frontend/src/components/ui/` — shared generated UI primitives
+- `frontend/src/index.css` — light/dark theme tokens, typography, motion, and print rules
+- `backend/config/` — runtime configuration and MongoDB connection
+- `backend/controllers/` — MORVO request handlers
+- `backend/models/` — Mongoose model registry
+- `backend/routes/` — HTTP route registration
+- `backend/middleware/` — API error and not-found handlers
+- `backend/utils/` — server infrastructure utilities
+- `README.md` — root project map and local development commands
 - `lib/api-spec/openapi.yaml` — source-of-truth API contract
 - `lib/api-client-react` and `lib/api-zod` — generated client hooks and validation schemas
 

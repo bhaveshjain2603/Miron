@@ -4,6 +4,12 @@
   "files": [],
   "references": [
     {
+      "path": "./backend"
+    },
+    {
+      "path": "./frontend"
+    },
+    {
       "path": "./lib/api-client-react"
     },
     {
