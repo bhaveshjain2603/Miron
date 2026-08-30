@@ -18,14 +18,14 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "MORVO frontend"
+args = "MIRON frontend"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "MORVO backend"
+args = "MIRON backend"
 
 [[workflows.workflow]]
-name = "MORVO frontend"
+name = "MIRON frontend"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -37,7 +37,7 @@ waitForPort = 5173
 outputType = "webview"
 
 [[workflows.workflow]]
-name = "MORVO backend"
+name = "MIRON backend"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -54,7 +54,3 @@ expertMode = true
 
 [nix]
 channel = "stable-25_05"
-
-[[ports]]
-localPort = 5173
-externalPort = 80

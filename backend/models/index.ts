@@ -6,4 +6,4 @@ export {
   OrderModel,
   ProductionJobModel,
   SettingsModel,
-} from "./morvo.models";
+} from "./miron.models";

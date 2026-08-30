@@ -117,7 +117,7 @@ type Invoice = {
 const orders: Order[] = [
   {
     id: "ord-1001",
-    orderId: "MOR-24081",
+    orderId: "MIR-24081",
     customer: "Aarav Mehta",
     product: "Custom Trophy Set",
     quantity: 18,
@@ -131,7 +131,7 @@ const orders: Order[] = [
   },
   {
     id: "ord-1002",
-    orderId: "MOR-24080",
+    orderId: "MIR-24080",
     customer: "Maya Jewels",
     product: "Display Busts",
     quantity: 12,
@@ -145,7 +145,7 @@ const orders: Order[] = [
   },
   {
     id: "ord-1003",
-    orderId: "MOR-24079",
+    orderId: "MIR-24079",
     customer: "Kite & Co.",
     product: "Desk Organizer Batch",
     quantity: 35,
@@ -159,7 +159,7 @@ const orders: Order[] = [
   },
   {
     id: "ord-1004",
-    orderId: "MOR-24078",
+    orderId: "MIR-24078",
     customer: "Northstar Schools",
     product: "STEM Classroom Kit",
     quantity: 50,
@@ -173,7 +173,7 @@ const orders: Order[] = [
   },
   {
     id: "ord-1005",
-    orderId: "MOR-24077",
+    orderId: "MIR-24077",
     customer: "Arbor Automations",
     product: "Replacement Enclosures",
     quantity: 24,
@@ -283,7 +283,7 @@ const materials: Material[] = [
 const productionJobs: ProductionJob[] = [
   {
     id: "job-001",
-    orderId: "MOR-24081",
+    orderId: "MIR-24081",
     product: "Custom Trophy Set",
     printer: "X1 Carbon · Bay 01",
     material: "PLA · Matte Black",
@@ -295,7 +295,7 @@ const productionJobs: ProductionJob[] = [
   },
   {
     id: "job-002",
-    orderId: "MOR-24080",
+    orderId: "MIR-24080",
     product: "Display Busts",
     printer: "P1S · Bay 02",
     material: "Resin · Ivory",
@@ -307,7 +307,7 @@ const productionJobs: ProductionJob[] = [
   },
   {
     id: "job-003",
-    orderId: "MOR-24079",
+    orderId: "MIR-24079",
     product: "Desk Organizer Batch",
     printer: "X1 Carbon · Bay 03",
     material: "PETG · Cloud White",
@@ -319,7 +319,7 @@ const productionJobs: ProductionJob[] = [
   },
   {
     id: "job-004",
-    orderId: "MOR-24076",
+    orderId: "MIR-24076",
     product: "Prototype Housing",
     printer: "A1 Mini · Bay 04",
     material: "TPU · Charcoal",
@@ -334,7 +334,7 @@ const productionJobs: ProductionJob[] = [
 const dispatches: Dispatch[] = [
   {
     id: "dsp-001",
-    orderId: "MOR-24077",
+    orderId: "MIR-24077",
     customer: "Arbor Automations",
     courier: "Blue Dart",
     trackingId: "BD-78451299",
@@ -346,7 +346,7 @@ const dispatches: Dispatch[] = [
   },
   {
     id: "dsp-002",
-    orderId: "MOR-24074",
+    orderId: "MIR-24074",
     customer: "Vertex Labs",
     courier: "Delhivery",
     trackingId: "DL-66109234",
@@ -358,7 +358,7 @@ const dispatches: Dispatch[] = [
   },
   {
     id: "dsp-003",
-    orderId: "MOR-24071",
+    orderId: "MIR-24071",
     customer: "Tara Learning",
     courier: "Local Delivery",
     trackingId: "LOCAL-0231",
@@ -371,16 +371,16 @@ const dispatches: Dispatch[] = [
 ];
 
 const invoices: Invoice[] = [
-  { id: "inv-001", number: "MOR-INV-1082", customer: "Aarav Mehta", amount: 18400, gst: 3312, status: "Paid", paymentMode: "UPI", issuedAt: "Today" },
-  { id: "inv-002", number: "MOR-INV-1081", customer: "Maya Jewels", amount: 12600, gst: 2268, status: "Pending", paymentMode: "Credit", issuedAt: "Yesterday" },
-  { id: "inv-003", number: "MOR-INV-1080", customer: "Kite & Co.", amount: 9800, gst: 1764, status: "Paid", paymentMode: "Bank", issuedAt: "Yesterday" },
-  { id: "inv-004", number: "MOR-INV-1079", customer: "Northstar Schools", amount: 27500, gst: 4950, status: "Paid", paymentMode: "Bank", issuedAt: "2 days ago" },
+  { id: "inv-001", number: "MIR-INV-1082", customer: "Aarav Mehta", amount: 18400, gst: 3312, status: "Paid", paymentMode: "UPI", issuedAt: "Today" },
+  { id: "inv-002", number: "MIR-INV-1081", customer: "Maya Jewels", amount: 12600, gst: 2268, status: "Pending", paymentMode: "Credit", issuedAt: "Yesterday" },
+  { id: "inv-003", number: "MIR-INV-1080", customer: "Kite & Co.", amount: 9800, gst: 1764, status: "Paid", paymentMode: "Bank", issuedAt: "Yesterday" },
+  { id: "inv-004", number: "MIR-INV-1079", customer: "Northstar Schools", amount: 27500, gst: 4950, status: "Paid", paymentMode: "Bank", issuedAt: "2 days ago" },
 ];
 
 let settings = {
-  businessName: "MORVO ERP",
+  businessName: "MIRON ERP",
   gst: "27AAGCM8214L1ZP",
-  invoicePrefix: "MOR-INV",
+  invoicePrefix: "MIR-INV",
   defaultPrinter: "X1 Carbon · Bay 01",
   theme: "system",
   backupEnabled: true,
@@ -482,14 +482,14 @@ router.post("/orders", async (req, res) => {
       color: input.color ?? "Unspecified",
       paymentStatus: "Pending",
       status: "Pending",
-      orderId: `MOR-${String(24082 + (await OrderModel.countDocuments())).padStart(5, "0")}`,
+      orderId: `MIR-${String(24082 + (await OrderModel.countDocuments())).padStart(5, "0")}`,
     });
     res.status(201).json(normalize<Order>(created.toObject()));
     return;
   }
   const order: Order = {
     id: `ord-${Date.now()}`,
-    orderId: `MOR-${String(24082 + orders.length).padStart(5, "0")}`,
+    orderId: `MIR-${String(24082 + orders.length).padStart(5, "0")}`,
     customer: input.customer,
     product: input.product,
     quantity: input.quantity,

@@ -87,10 +87,10 @@ const settingsSchema = new Schema({
   backupEnabled: { type: Boolean, default: true },
 }, baseOptions);
 
-export const OrderModel = model("MorvoOrder", orderSchema);
-export const CustomerModel = model("MorvoCustomer", customerSchema);
-export const MaterialModel = model("MorvoMaterial", materialSchema);
-export const ProductionJobModel = model("MorvoProductionJob", productionJobSchema);
-export const DispatchModel = model("MorvoDispatch", dispatchSchema);
-export const InvoiceModel = model("MorvoInvoice", invoiceSchema);
-export const SettingsModel = model("MorvoSettings", settingsSchema);
+export const OrderModel = model("MironOrder", orderSchema);
+export const CustomerModel = model("MironCustomer", customerSchema);
+export const MaterialModel = model("MironMaterial", materialSchema);
+export const ProductionJobModel = model("MironProductionJob", productionJobSchema);
+export const DispatchModel = model("MironDispatch", dispatchSchema);
+export const InvoiceModel = model("MironInvoice", invoiceSchema);
+export const SettingsModel = model("MironSettings", settingsSchema);

@@ -1,4 +1,4 @@
-# MORVO ERP
+# MIRON ERP
 
 Admin-only ERP dashboard for a 3D-printing manufacturing company.
 
@@ -22,7 +22,7 @@ frontend/
 ├── src/
 │   ├── app/         # React bootstrap and routing
 │   ├── components/  # Reusable UI components
-│   ├── features/    # MORVO domain screens
+│   ├── features/    # MIRON domain screens
 │   ├── hooks/       # Shared React hooks
 │   ├── pages/       # Route-level fallback pages
 │   ├── shared/      # API client, UI helpers, and generated hooks

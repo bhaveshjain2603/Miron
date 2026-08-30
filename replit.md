@@ -1,6 +1,6 @@
-# MORVO ERP
+# MIRON ERP
 
-MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing company, covering plant overview, orders, customers, materials, production, dispatch, invoices, reports, and business settings.
+MIRON ERP is an admin-only operations dashboard for a 3D printing manufacturing company, covering plant overview, orders, customers, materials, production, dispatch, invoices, reports, and business settings.
 
 ## Run & Operate
 
@@ -21,12 +21,12 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 ## Where things live
 
 - `frontend/src/app/` — application bootstrap and routing
-- `frontend/src/features/morvo/` — MORVO dashboard and module screens
-- `frontend/src/shared/ui/` — MORVO shell and reusable UI primitives
+- `frontend/src/features/miron/` — MIRON dashboard and module screens
+- `frontend/src/shared/ui/` — MIRON shell and reusable UI primitives
 - `frontend/src/components/ui/` — shared generated UI primitives
 - `frontend/src/index.css` — light/dark theme tokens, typography, motion, and print rules
 - `backend/config/` — runtime configuration and MongoDB connection
-- `backend/controllers/` — MORVO request handlers
+- `backend/controllers/` — MIRON request handlers
 - `backend/models/` — Mongoose model registry
 - `backend/routes/` — HTTP route registration
 - `backend/middleware/` — API error and not-found handlers
@@ -42,7 +42,7 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 
 ## Product
 
-MORVO ERP gives an operations lead a fast read on orders, cash, material pressure, print queue health, dispatch handoffs, invoice status, and business performance. Core order, customer, material, production, and settings flows are interactive against the API.
+MIRON ERP gives an operations lead a fast read on orders, cash, material pressure, print queue health, dispatch handoffs, invoice status, and business performance. Core order, customer, material, production, and settings flows are interactive against the API.
 
 ## User preferences
 

@@ -7,7 +7,7 @@ export async function connectMongo(): Promise<void> {
   const uri = process.env.MONGODB_URI;
 
   if (!uri) {
-    logger.warn("MONGODB_URI is not configured; running MORVO ERP in demo mode");
+    logger.warn("MONGODB_URI is not configured; running MIRON ERP in demo mode");
     return;
   }
 
