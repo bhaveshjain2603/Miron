@@ -23,7 +23,7 @@ import {
   UpdateProductionJobStatusBody,
   UpdateProductionJobStatusParams,
   UpdateSettingsBody,
-} from "@workspace/api-zod";
+} from "../shared/api";
 import { isMongoReady } from "../config/database";
 import {
   CustomerModel,

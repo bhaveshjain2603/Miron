@@ -7,10 +7,5 @@
     "rootDir": ".",
     "types": ["node"]
   },
-  "include": ["**/*.ts"],
-  "references": [
-    {
-      "path": "../lib/api-zod"
-    }
-  ]
+  "include": ["**/*.ts"]
 }

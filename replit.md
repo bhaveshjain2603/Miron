@@ -4,12 +4,10 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/backend run dev` — run the API server
-- `pnpm --filter @workspace/frontend run dev` — run the React/Vite frontend
+- `pnpm --dir backend run dev` — run the API server
+- `pnpm --dir frontend run dev` — run the React/Vite frontend
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/api-server run typecheck` — check the Express/Mongoose API
 - Required env for persistence: `MONGODB_URI`
 
 ## Stack
@@ -17,8 +15,7 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
 - DB: MongoDB + Mongoose
-- Validation: Zod schemas generated from the OpenAPI contract
-- API codegen: Orval (from OpenAPI spec)
+- Validation: Zod schemas in `backend/shared/api`
 - Build: esbuild (CJS bundle)
 
 ## Where things live
@@ -35,12 +32,10 @@ MORVO ERP is an admin-only operations dashboard for a 3D printing manufacturing 
 - `backend/middleware/` — API error and not-found handlers
 - `backend/utils/` — server infrastructure utilities
 - `README.md` — root project map and local development commands
-- `lib/api-spec/openapi.yaml` — source-of-truth API contract
-- `lib/api-client-react` and `lib/api-zod` — generated client hooks and validation schemas
 
 ## Architecture decisions
 
-- The API contract is OpenAPI-first; generated React Query hooks and Zod schemas are the only shared API surface.
+- The generated React Query hooks and Zod schemas live with the frontend and backend instead of separate workspace packages.
 - The first build uses explicit seeded demo-mode API data because MongoDB, JWT, and SMTP credentials were not provided; it does not pretend that persistence is enabled.
 - Product visibility is demand-derived from live orders until product CRUD endpoints are added; no image or STL workflows are included.
 - The UI uses an operations-focused custom theme with a warm light mode, graphite dark mode, responsive navigation, and print-friendly reports.
@@ -57,7 +52,6 @@ MORVO ERP gives an operations lead a fast read on orders, cash, material pressur
 
 ## Gotchas
 
-- Run `pnpm --filter @workspace/api-spec run codegen` after every OpenAPI change.
 - The current workspace Zod runtime is v3; OpenAPI `integer` fields generate incompatible `zod.int()` calls, so count fields in the contract use numeric validation until the runtime is upgraded.
 - The demo API state is process-local and resets when the API workflow restarts. Add MongoDB persistence and admin JWT/refresh-token/OTP flows only after secure configuration is available.
 

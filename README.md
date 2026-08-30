@@ -11,6 +11,7 @@ backend/
 ├── middleware/      # Express middleware and error handling
 ├── models/          # Mongoose schemas and model registry
 ├── routes/          # HTTP route registration
+├── shared/api/      # API validation schemas
 ├── utils/           # Logging and server utilities
 ├── app.ts           # Express app composition
 ├── server.ts        # Node process entrypoint
@@ -24,25 +25,18 @@ frontend/
 │   ├── features/    # MORVO domain screens
 │   ├── hooks/       # Shared React hooks
 │   ├── pages/       # Route-level fallback pages
-│   ├── shared/      # Shared API and UI helpers
+│   ├── shared/      # API client, UI helpers, and generated hooks
 │   └── main.tsx     # Browser entrypoint
 ├── index.html
 └── package.json
-
-lib/
-├── api-spec/        # OpenAPI source contract
-├── api-client-react/ # Generated React Query client
-└── api-zod/         # Generated server validation schemas
 ```
-
-The `artifacts/` directories contain only Replit-managed preview adapters. They delegate to the root `backend/` and `frontend/` packages so there is one application source tree.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm --filter @workspace/backend run dev
-pnpm --filter @workspace/frontend run dev
+pnpm --dir backend run dev
+pnpm --dir frontend run dev
 pnpm run typecheck
 ```
 
